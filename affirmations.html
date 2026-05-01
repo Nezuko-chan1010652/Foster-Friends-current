@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foster Friends — Affirmation</title>
+
+  <!-- Arial font -->
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --page-cream: #fff9f6;
+      --header-pink: #ff66a7;
+      --button-pink: #ffc6e1;
+      --black: #000;
+      --card-white: #ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--page-cream);font-family:'Arial',cursive;color:var(--black);}
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--header-pink),#ff8fb8);
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .site-title{ margin:0; font-size:32px; color:var(--black); }
+
+    /* Dropdown under header */
+    .nav-wrap{ display:flex; justify-content:center; padding:14px 18px 24px; }
+    .dropdown{ position:relative; display:inline-block; text-align:left; }
+    .dropdown-toggle{
+      background:var(--button-pink);
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.5rem; /* H2-sized text for menu */
+      color:var(--black);
+      box-shadow:0 6px 12px rgba(0,0,0,0.06);
+      font-family:'Arial',cursive;
+    }
+    .dropdown-menu{
+      position:absolute; top:calc(100% + 10px); left:0;
+      background:var(--button-pink); border-radius:10px; padding:8px; min-width:240px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.12);
+      transform-origin:top center; transition:opacity 180ms ease, transform 180ms ease;
+      opacity:0; pointer-events:none; transform:translateY(-6px) scale(0.98); z-index:50;
+    }
+    .dropdown.open .dropdown-menu{ opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
+    .dropdown-menu a{ display:block; text-decoration:none; color:var(--black); padding:10px 12px;
+                     font-size:1.5rem; border-radius:8px; margin:4px 0; font-family:'Arial',cursive; }
+    .dropdown-menu a:hover, .dropdown-menu a:focus{ background:rgba(0,0,0,0.06); outline:none; }
+
+
+    
+  </style>
+</head>
+<body>
+
+ <header class="site-header" role="banner">
+ <h1 class="site-title">Foster Friends</h1>
+ </header>
+
+ <div class="nav-wrap">
+ <div class="dropdown" id="main-dropdown">
+ <button id="dropdown-toggle" class="dropdown-toggle"
+              aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu">
+        Menu ▾
+ </button>
+
+ <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="dropdown-toggle">
+ <a href="index.html" role="menuitem">Home</a>
+ <a href="area-events.html" role="menuitem">Area Events</a>
+ <a href="kids-guide.html" role="menuitem">Kid's Guide</a>
+ <a href="explain.html" role="menuitem">Awkward Questions</a>
+ <a href="resources.html" role="menuitem">Resources</a>
+ <a href="book-reviews.html" role="menuitem">Book Reviews</a>
+ <a href="affirmations.html" role="menuitem">Affrimations</a>
+ </div>
+ </div>
+ </div>
+
+ <script>
+    (function(){
+      const dropdown = document.getElementById('main-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      const menu = document.getElementById('dropdown-menu');
+
+      function setOpen(isOpen){
+        dropdown.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if(isOpen){
+          const first = menu.querySelector('a');
+          if(first) first.focus();
+        }
+      }
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('open'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if(['ArrowDown','Enter',' '].includes(e.key)){
+          e.preventDefault(); setOpen(true);
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const items = Array.from(menu.querySelectorAll('a'));
+        const idx = items.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){
+          e.preventDefault(); items[(idx + 1) % items.length].focus();
+        } else if(e.key === 'ArrowUp'){
+          e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus();
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+    })();
+ </script>
+ </body>
+ </html>
+
+<h2>Affirmations to Get You Through the Hard Days</h2>   
+<p></p>
+                              <li>    I am safe in this moment.</li>
+<p></p>
+                              <li>    I deserve love and care.</li>
+<p></p>
+                              <li>    I am worthy just as I am.</li>
+<p></p>
+                              <li>    My feelings matter.</li>
+<p></p>
+                              <li>    I am strong for how far I’ve come.</li>
+<p></p>
+                              <li>    I can ask for help when I need it.</li>
+<p></p>
+                              <li>    I am learning and growing every day.</li>
+<p></p>
+                              <li>    I am more than my past.</li>
+<p></p>
+                              <li>    My voice is important.</li>
+<p></p>
+                              <li>    I can build trust at my own pace.</li>
+<p></p>
+                              <li>    My needs are valid.</li>
+<p></p>
+                              <li>    I am brave for speaking up.</li>
+<p></p>
+                              <li>    I am lovable.</li>
+<p></p>
+                              <li>    It’s okay to set boundaries.</li>
+<p></p>
+                              <li>    My story matters.</li>
+<p></p>
+                              <li>    I can find people who support me.</li>
+<p></p>
+                              <li>I am resilient.</li>
+<p></p>
+                              <li>    I deserve to be treated with respect.</li>
+<p></p>
+                              <li>    I can learn how to care about myself.</li>
+<p></p>
+                              <li>    I can create a safe spaces for myself.</li>
+<p></p>
+                              <li>    My memories do not define me.</li>
+<p></p>
+                              <li>    I am smart and have so much to offer.</li>
+<p></p>
+                              <li>    I can be patient with my healing.</li>
+<p></p>
+                              <li>    I deserve good things.</li>
+<p></p>
+                              <li>    I matter to the people who love me.</li>
+<p></p>
+                              <li>    I choose the people I let into my life.</li>
+<p></p>
+                              <li>    I can learn to trust again.</li>
+<p></p>
+                              <li>    I am valuable even when I feel broken.</li>
+<p></p>
+                              <li>    I am allowed to be myself.</li>
+<p></p>
+                              <li>    I am not alone in this world.</li>
+<p></p>
+                              <li>    I can ask for what I need.</li>
+<p></p>
+                              <li>    I am worthy of forgiveness, including from myself.</li>
+<p></p>
+                              <li>    I am learning new ways to cope.</li>
+<p></p>
+                              <li>    I deserve to be seen and heard.</li>
+<p></p>
+                              <li>    I can find people who will stand by me.</li>
+<p></p>
+                              <li>    I have teachers, mentors, and friends who believe in me.</li>
+<p></p>
+                              <li>    I can have hope.</li>
+<p></p>
+                              <li>    I can trust my instincts.</li>
+<p></p>
+                              <li>    I am learning how to ask for help and accept it.</li>
+<p></p>
+                              <li>    I am capable of healing.</li>
+<p></p>
+                              <li>    I am entitled to my own feelings and opinions.</li>
+<p></p>
+                              <li>    I am proud of my courage.</li>
+<p></p>
+                              <li>    I can take time to calm myself.</li>
+<p></p>
+                              <li>    I have a right to privacy and respect.</li>
+<p></p>
+                              <li>    I matter, even on days when I feel small.</li>
+<p></p>
+                              <li>    I can say no to things that hurt me.</li>
+<p></p>
+                              <li>    I am a work in progress and that is okay.</li>
+<p></p>
+                              <li>    I can build routines that help me feel steady.</li>
+<p></p>
+                              <li>    I am allowed to ask questions.</li>
+<p></p>
+                              <li>    I deserve kindness from myself and others.</li>
+<p></p>
+                              <li>    I am allowed to have loving relationships.</li>
+<p></p>
+                              <li>    I am learning to trust my heart again.</li>
+<p></p>
+                              <li>    I am not defined by other people’s choices.</li>
+<p></p>
+                              <li>    I can create meaning from my experiences.</li>
+<p></p>
+                              <li>    I deserve time to heal.</li>
+<p></p>
+                              <li>    I am allowed to receive love and help.</li>
+<p></p> 
+                              <li>    I am allowed to feel proud of myself.</li>
+<p></p>
+                              <li>    I can choose people who respect my feelings.</li>
+<p></p>
+                              <li>    You can trust yourself.</li>
+<p></p>
+                              <li>    I deserve joy, peace, and belonging.</li>
+<p></p>
+                              <li>    You are enough, today and every day.</li>
+<p></p>
+                              <li>    I am allowed to take up space.</li>
+<p></p>
+                              <li>    I am learning who I am.</li>
+<p></p>
+                              <li>    I am more than the labels others give me.</li>
+<p></p>
+                              <li>    I have the right to safety and respect.</li>
+<p></p>
+                              <li>    I can set boundaries to protect myself.</li>
+<p></p>
+                              <li>    I am capable of making plans for my future.</li>
+<p></p>
+                              <li>    I can say “no” without feeling guilty.</li>
+<p></p>
+                              <li>    I deserve adults who keep their promises.</li>
+<p></p>
+                              <li>    It’s okay to need time to heal.</li>
+<p></p>
+                              <li>    My mistakes do not erase my worth.</li>
+<p></p>
+                              <li>    I deserve people who listen without judging.</li>
+<p></p>
+                              <li>    I can advocate for my needs.</li>
+<p></p>
+                              <li>    My dreams are valid and worth pursuing.</li>
+<p></p>
+                              <li>    I can be both independent and ask for help.</li>
+<p></p>
+                              <li>    I am allowed to change my mind.</li>
+<p></p>
+                              <li>    I deserve gentle explanations.</li>
+<p></p>
+                              <li>    I deserve adults who show I am important.</li>
+<p></p>
+                              <li>    I am not defined by the harder days I’ve had.</li>
+<p></p>
+                              <li>    I am capable of handling big feelings with and without support.</li>
+<p></p>
+                              <li>    I deserve encouragement.</li>
+<p></p>
+                              <li>    I can rebuild my trust in adults.</li>
+<p></p>
+                              <li>    I can make mistakes and still be loved.</li>
+<p></p>
+                              <li>    I am enough, even when things feel uncertain.</li>

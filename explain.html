@@ -1,0 +1,233 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Foster Friends</title>
+
+ <!-- Arial font -->
+ <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+ <style>
+    /* Use Arial for all text */
+    :root{
+      --header-pink: #ff66a7;
+      --button-pink: #ffc6e1;
+      --page-cream: #fff9f6;
+      --black: #000000;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--page-cream);font-family:'Arial',cursive;color:var(--black);}
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--header-pink),#ff8fb8);
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .site-title{
+      margin:0;
+      font-size:32px; /* title size */
+      line-height:1;
+      color:var(--black);
+    }
+
+    /* Nav / Dropdown wrapper below header */
+    .nav-wrap{
+      display:flex;
+      justify-content:center;
+      padding:14px 18px 28px;
+    }
+
+    /* Dropdown */
+    .dropdown{ position:relative; display:inline-block; text-align:left; }
+
+    .dropdown-toggle{
+      background:var(--button-pink);
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.5rem; /* H2-sized text for the button */
+      color:var(--black);
+      box-shadow:0 6px 12px rgba(0,0,0,0.06);
+    }
+    .dropdown-toggle:focus{ outline:3px solid rgba(155,231,196,0.25); }
+
+    .dropdown-menu{
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      background:var(--button-pink);
+      border-radius:10px;
+      padding:8px;
+      min-width:240px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.12);
+      transform-origin:top center;
+      transition:opacity 180ms ease, transform 180ms ease;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-6px) scale(0.98);
+      z-index:50;
+    }
+
+    .dropdown.open .dropdown-menu{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0) scale(1);
+    }
+
+    /* Menu links styled at H2 size, Arial */
+    .dropdown-menu a{
+      display:block;
+      text-decoration:none;
+      color:var(--black);
+      padding:10px 12px;
+      font-size:1.5rem; /* H2-sized menu text */
+      border-radius:8px;
+      margin:4px 0;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus{ background:rgba(0,0,0,0.06); outline:none; }
+
+    @media (max-width:520px){
+      .dropdown-toggle, .dropdown-menu a{ font-size:1.25rem; }
+      .dropdown-menu{ min-width:180px; }
+    }
+ </style>
+ </head>
+
+ <body>
+
+ <header class="site-header" role="banner">
+ <h1 class="site-title">Foster Friends</h1>
+ </header>
+
+ <div class="nav-wrap">
+ <div class="dropdown" id="main-dropdown">
+ <button id="dropdown-toggle" class="dropdown-toggle"
+              aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu">
+        Menu ▾
+ </button>
+
+ <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="dropdown-toggle">
+ <a href="index.html" role="menuitem">Home</a>
+ <a href="area-events.html" role="menuitem">Area Events</a>
+ <a href="kids-guide.html" role="menuitem">Kid's Guide</a>
+ <a href="explain.html" role="menuitem">Awkward Questions</a>
+ <a href="resources.html" role="menuitem">Resources</a>
+ <a href="book-reviews.html" role="menuitem">Book Reviews</a>
+ <a href="affirmations.html" role="menuitem">Affrimations</a>
+ </div>
+ </div>
+ </div>
+
+ <script>
+    (function(){
+      const dropdown = document.getElementById('main-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      const menu = document.getElementById('dropdown-menu');
+
+      function setOpen(isOpen){
+        dropdown.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if(isOpen){
+          const first = menu.querySelector('a');
+          if(first) first.focus();
+        }
+      }
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('open'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if(['ArrowDown','Enter',' '].includes(e.key)){
+          e.preventDefault(); setOpen(true);
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const items = Array.from(menu.querySelectorAll('a'));
+        const idx = items.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){
+          e.preventDefault(); items[(idx + 1) % items.length].focus();
+        } else if(e.key === 'ArrowUp'){
+          e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus();
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+    })();
+ </script>
+ </body>
+ </html>
+
+ <main class="content" role="main">
+ <h2>How to Explain that You Are a Foster Kid</h2>
+ <p>I have found that when I intoduce myself to people as a foster kid, there tend to be some pitiful looks and lots of questions, some rude and some general curious. Here are some of the ways I deal with the questions. Some of these questions have unique answers, so feel free to change the wording or the entire answer. This page is meant to give you an idea for answers and to help you prepare for the questions.</p>
+
+<p><h3> What did you do wrong?</h3> </p>
+<p> Answer: I myself did nothing worng, I was put in foster care because my parents were unable to care for me.</p> 
+
+<p><h3> Did you live in an orphanage?</h3></p>  
+<p> Answer: I have not lived in an orphanage because they have not been in use in my lifetime.</p> 
+
+<p><h3> Do you miss your parents?</h3> </p>
+<p> Answer: I myself do not miss them but other might. </p>
+
+<p><h3> Are you parents dead?</h3></p>
+<p> Answer: My parents are not dead but other kid's might be. </p> 
+
+<p><h3> What did your mom/dad do?</h3> </p>
+<p> Answer: My dad was never involved in my life and my mom had some problems that she couldn't work through, so that's why I'm in foster care. *This is a personal question and it vaires a lot per person so feel free to change it however you want.</p>
+
+<p><h3> Why have you changed schools so much?</h3> </p>
+<p> Answer: I'm in foster care so I often change homes and school a lot.</p>
+
+<p><h3> How much did it cost to adopt you?</h3> </p>
+<p> Answer: It didn't not cost anything to adopt to adopt me, besides the stuff that every parent has to pay for, such as doctor appoitments, clothes, and food.</p>
+    
+<p><h3> Why do you not like your parents?</h3> </p>
+<p> Answer: Because those aren't my real family. I'm a foster child which means that my real parents weren't able to take care of me.</p>
+    
+<p><h3> Do you like your foster family?</h3> </p>
+<p> Answer: This question is a little too personal so you could tell the truth, brudh it off, change the topic, or use the simple "I don't want to talk about that".</p>
+    
+<p> <h3>Why are you in foster care?</h3> </p>
+<p> Answer: My parents were unable to care for me so the state government placed me in a temporary home until they could recover. It's kind of common.</p>
+    
+<p><h3> Do you want to be adopted?</h3> </p>
+<p> This is another question that is a little too personal. You can folow the steps for the above question "Do you like your foster family?" or come up with your own answer.</p>
+    
+<p><h3> Were you abandoned?</p></li>
+<p> Answer: No, I was not abandoned on the side of the street. Instead, my social workers came and picked me up from the house I was living in and took me to a foster home.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ </section>
+ </main>
+ </body>
+ </html>

@@ -1,0 +1,240 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Foster Friends</title>
+
+ <!-- Arial font -->
+ <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+ <style>
+    /* Use Arial for all text */
+    :root{
+      --header-pink: #ff66a7;
+      --button-pink: #ffc6e1;
+      --page-cream: #fff9f6;
+      --black: #000000;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--page-cream);font-family:'Arial',cursive;color:var(--black);}
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--header-pink),#ff8fb8);
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .site-title{
+      margin:0;
+      font-size:32px; /* title size */
+      line-height:1;
+      color:var(--black);
+    }
+
+    /* Nav / Dropdown wrapper below header */
+    .nav-wrap{
+      display:flex;
+      justify-content:center;
+      padding:14px 18px 28px;
+    }
+
+    /* Dropdown */
+    .dropdown{ position:relative; display:inline-block; text-align:left; }
+
+    .dropdown-toggle{
+      background:var(--button-pink);
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.5rem; /* H2-sized text for the button */
+      color:var(--black);
+      box-shadow:0 6px 12px rgba(0,0,0,0.06);
+    }
+    .dropdown-toggle:focus{ outline:3px solid rgba(155,231,196,0.25); }
+
+    .dropdown-menu{
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      background:var(--button-pink);
+      border-radius:10px;
+      padding:8px;
+      min-width:240px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.12);
+      transform-origin:top center;
+      transition:opacity 180ms ease, transform 180ms ease;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-6px) scale(0.98);
+      z-index:50;
+    }
+
+    .dropdown.open .dropdown-menu{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0) scale(1);
+    }
+
+    /* Menu links styled at H2 size, Arial */
+    .dropdown-menu a{
+      display:block;
+      text-decoration:none;
+      color:var(--black);
+      padding:10px 12px;
+      font-size:1.5rem; /* H2-sized menu text */
+      border-radius:8px;
+      margin:4px 0;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus{ background:rgba(0,0,0,0.06); outline:none; }
+
+    @media (max-width:520px){
+      .dropdown-toggle, .dropdown-menu a{ font-size:1.25rem; }
+      .dropdown-menu{ min-width:180px; }
+    }
+ </style>
+ </head>
+ <body>
+
+ <header class="site-header" role="banner">
+ <h1 class="site-title">Foster Friends</h1>
+ </header>
+
+ <div class="nav-wrap">
+ <div class="dropdown" id="main-dropdown">
+ <button id="dropdown-toggle" class="dropdown-toggle"
+              aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu">
+        Menu ▾
+ </button>
+
+ <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="dropdown-toggle">
+ <a href="index.html" role="menuitem">Home</a>
+ <a href="area-events.html" role="menuitem">Area Events</a>
+ <a href="kids-guide.html" role="menuitem">Kid's Guide</a>
+ <a href="explain.html" role="menuitem">Awkward Questions</a>
+ <a href="resources.html" role="menuitem">Resources</a>
+ <a href="book-reviews.html" role="menuitem">Book Reviews</a>
+ <a href="affirmations.html" role="menuitem">Affrimations</a>
+ </div>
+ </div>
+ </div>
+ 
+ <script>
+    (function(){
+      const dropdown = document.getElementById('main-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      const menu = document.getElementById('dropdown-menu');
+
+      function setOpen(isOpen){
+        dropdown.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if(isOpen){
+          const first = menu.querySelector('a');
+          if(first) first.focus();
+        }
+      }
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('open'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if(['ArrowDown','Enter',' '].includes(e.key)){
+          e.preventDefault(); setOpen(true);
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const items = Array.from(menu.querySelectorAll('a'));
+        const idx = items.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){
+          e.preventDefault(); items[(idx + 1) % items.length].focus();
+        } else if(e.key === 'ArrowUp'){
+          e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus();
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+    })();
+ </script>
+<h2> Area Events</h2>
+
+<p> Here are some upcoming events for foster kids, check back later for more!</p>
+
+<p>April 1 -April 30- National Child Abuse Prevention Month</p>
+<p>May 1 - May 31- National Foster Care Awarness</p>
+
+<p><strong>Spring Forward Foster, Adoptive and Kinship Family Fun Day </strong>
+Saturday, April 18
+8:30 a.m. - 2 p.m.
+10900 University Blvd, Manassas, VA 20110
+Hosted by Formed Families Forward
+This day of learning and connection for adults. Children and youth can enjoy a day of structured and engaging outdoor activities. The event concludes with a family lunch.</p>  
+
+
+
+<p><strong>Fostering Futures Education Expo</strong>
+Virtual via Zoom, Wednesday, April 22, 2026
+5 – 7 p.m. 
+Hosted by Fostering Futures
+Level up your future! Are you thinking about a job, college, GED, or learning a trade? Come meet people and programs who want to help you reach your goals! Ask questions. Learn about classes, training, and careers. Find out what support is available for youth in foster care. This is especially for youth, ages 14-20, who are currently in the care of Fairfax County Department of Family Services or Fairfax County’s Fostering Futures Program.</p> 
+
+<p><strong>Community Baby Shower </strong>
+April 26, 2026
+12:00 pm
+Hosted By: Wythe County Department of Social Service 
+A community baby shower will be held to support foster families through the Wythe County Department of Social Services, kicking off Foster Care Awareness Month. Hosted at Open Door Café, the event will include light refreshments and a welcoming space to celebrate and encourage local foster families. Attendees are invited to bring an unwrapped gift or donate through an Amazon registry, with all items going directly to support foster families. Gently used children’s clothing and shoes may also be donated to Foster’s Closet. The event is pay-what-you-can (suggested $5), and foster families attend for free.</p>
+
+
+<p><strong>Family Fun Day in the Park </strong>
+Saturday, May 9, 2026 
+11 a.m.-2 p.m.
+Lake Accotink Park
+Hosted by Fairfax County Foster Care and Adoption
+Resources for foster resource families plus There will be a light lunch and snacks, and opportunities to enjoy the park’s amenities including boat rentals, carousel, trails, minigolf and more. </p>
+
+
+
+
+<p><strong>The Summit</strong>
+April 4, 2026 
+9am – 5:00pm
+University of Maryland
+Adele H Stamp Student Union
+3972 Campus Drive College Park, MD 
+Hosted by: Foster & Adoptive Parent Advocacy Center
+Youth in DC foster care and foster parents are invited to join us for this amazing learning and fun experience. During the event, youth will gain valuable insight into topics such as career tracks, financial management, self-care, and housing information after they exit foster care. Youth will connect with their peers, amazing speakers, and enjoy fun games and prizes. Youth will work one-on-one with career mentors who will help them identify their strengths and work through the Planning My Future workbook. Youth will receive a $200 financial incentive for completing the one-day program.
+Foster parents will attend informative workshops and earn 8 credit hours toward their fostering license.
+</p>
+
+
+
+
+
+
+
+
+ </body>
+ </html>
+
+
+
+  
+  
+      
+
+
+</main>
+</body>
+</html>

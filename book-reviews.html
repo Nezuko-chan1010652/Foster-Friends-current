@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foster Friends — Book Reviews</title>
+
+  <!-- Arial font -->
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --page-cream: #fff9f6;
+      --header-pink: #ff66a7;
+      --button-pink: #ffc6e1;
+      --black: #000;
+      --card-white: #ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--page-cream);font-family:'Arial',cursive;color:var(--black);}
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--header-pink),#ff8fb8);
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .site-title{ margin:0; font-size:32px; color:var(--black); }
+
+    /* Dropdown under header */
+    .nav-wrap{ display:flex; justify-content:center; padding:14px 18px 24px; }
+    .dropdown{ position:relative; display:inline-block; text-align:left; }
+    .dropdown-toggle{
+      background:var(--button-pink);
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.5rem; /* H2-sized text for menu */
+      color:var(--black);
+      box-shadow:0 6px 12px rgba(0,0,0,0.06);
+      font-family:'Arial',cursive;
+    }
+    .dropdown-menu{
+      position:absolute; top:calc(100% + 10px); left:0;
+      background:var(--button-pink); border-radius:10px; padding:8px; min-width:240px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.12);
+      transform-origin:top center; transition:opacity 180ms ease, transform 180ms ease;
+      opacity:0; pointer-events:none; transform:translateY(-6px) scale(0.98); z-index:50;
+    }
+    .dropdown.open .dropdown-menu{ opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
+    .dropdown-menu a{ display:block; text-decoration:none; color:var(--black); padding:10px 12px;
+                     font-size:1.5rem; border-radius:8px; margin:4px 0; font-family:'Arial',cursive; }
+    .dropdown-menu a:hover, .dropdown-menu a:focus{ background:rgba(0,0,0,0.06); outline:none; }
+
+    /* Page content */
+    .container{ max-width:980px; margin:22px auto; padding:18px; background:var(--card-white);
+                border-radius:10px; box-shadow:0 8px 20px rgba(36,17,20,0.04); font-family:'Arial',cursive; }
+
+    h2{ font-size:24px; margin-top:0; }
+    p{ margin:0 0 12px 0; }
+
+    /* Book report cards */
+    .reports-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:14px; margin-top:12px; }
+    .report-card{ background: linear-gradient(180deg,#fff,#fffaf8); padding:12px; border-radius:10px; box-shadow:0 6px 12px rgba(0,0,0,0.04); }
+    .report-card h3{ margin:0 0 6px 0; font-size:18px; }
+    .meta{ font-size:14px; margin-bottom:8px; color:#222; }
+    .summary{ font-size:15px; margin-bottom:8px; }
+    
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <h1 class="site-title">Foster Friends</h1>
+  </header>
+<!-- Dropdown: put this under the Foster Friends header -->
+<div class="dropdown">
+  <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+    Menu ▾
+  </button>
+
+ <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="dropdown-toggle">
+ <a href="index.html" role="menuitem">Home</a>
+ <a href="area-events.html" role="menuitem">Area Events</a>
+ <a href="kids-guide.html" role="menuitem">Kid's Guide</a>
+ <a href="explain.html" role="menuitem">Awkward Questions</a>
+ <a href="resources.html" role="menuitem">Resources</a>
+ <a href="book-reviews.html" role="menuitem">Book Reviews</a>
+ <a href="affirmations.html" role="menuitem">Affrimations</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page content -->
+  <main class="container" role="main">
+    <h2>Books for Kids In Foster Care</h2>
+    <p>These are several books that I found, read, and gave book reports on, just for you.</p>
+
+<p><strong><h3>For ages 5 to 8.</strong></h3></p>
+
+<p><strong> Maybe Days by Jennifer Wilgocki and Marcia Kahn Wright ISBN 9781557988027 </strong> </p>
+<p> Maybe Days does a good job explaining all the different stituations kids could be in. It definitly focuses on the fact that nothing in foster care is straight-forward. I didn't like the illustations all too much. I would recommend this book to kids ages 5 and up.</p>
+
+
+<p><strong> The IGLOO Guide to Foster Care and Adoption by Luke Mitchell ISBN 9798861634311</strong> </p>
+<p> This penguin themed book guides kids through difficult conversations they might encounteer while talking about their past. With cute illustations, the author explains perfectly the different ways to answer curious questions from outsiders. I would recommend this guide for kids ages 5 and up. Shoutout to Luke Mitchell for kindly sending me a copy of his delightful book!</p>
+
+<p><strong> One Day at a Time by Maria Roy ISBN 9798992953305</strong> </p>
+<p> I think this story ahd adorable illustrations. Insipred by Matthew 6:25-34, it tells the story of Lily, a little girl in foster care going through big emotions. I enjoyed this cute story. I recommend this book for kids ages 5 and up.</p>
+
+<p><strong> Kids Need to be Safe by Julie Nelson ISBN 978157421926 </strong> </p>
+<p> I did not like how the book reiterated the tilte on almost every page. I thought the illustrations were okay, but there wasn't much of a story. Overall, I did not enjoy this book. I recommend this book for kids ages 6 and up. </p>
+
+<p><strong> A Terrible Thing Happened by Margaret M Holmes ISBN 9781557987013 </strong> </p>
+<p> This short book is about a child named Sherman witnessing some "terrible thing". The story goes through all the feelings kids might feel after witnessing such violence. I would recommend this book for ages 6 and up </p>
+
+<p><strong> The Tale of Mallory Mouse by Laura Khory ISBN 9798986293813 </strong></p>
+<p> This Christian book has beautiful illustrations and a beautfiul story as well. This story talks about being adopted from at a very young age. Mallory never met her real parents which I don't think a lot of kids can relate to. I would recommend this story for kids ages 6 and up. </p>
+
+<p><strong> A Kid's Book About Being in Foster Care by Seth Brauer ISBN 9780241743621</strong> </p>
+<p> I loved that this informational book was written by another kid in foster care. Truly a book from a foster kid to foster kids. I recommentd this book for kids ages 6 and up. </p>
+
+<p><strong> Foster Care: One Dog's Story of Change by Julia Cook ISBN 9781937870461</strong> </p>
+<p> I liked this cute little story about a dog named Foster, who goes into FOSTER Care. It doesn't capture the accuracy of foster care but it does show that everyone's experience is differnet. It also didn't have any fo the real experiences. The illustrations were adorable. I would recommend this sroty for ages 7 and up. </p>
+
+<p><strong> The Foster Dargon by Steve Herman ISBN 9781649160720</strong> </p>
+<p> I loved the illustrstions and rhymes in this cute book about a dragon who had gone through foster care. It shows some of the feelings kids might have before they are adopted or they return to the bilogical parents. I recommend this book for kids ages 7 and up. </p>
+
+<p><strong> A Kids book About Foster Families by Children & Foster Families First ISBN 9780241743829</strong> </p>
+<p> Definitly gives kids the low-down about what foster families are there for. I liked the layout and the aesthetic of the book because it had very pleasing colors. I recommend this story for ages 7 and up. </p>
+
+<p><strong> Lily's Foster Care Journey by Sarah K. Sherwood ISBN 9798869312662</strong> </p>
+<p> I liked this book about Lily's journey. It didn't focus on the trauma or what exactly happened to get Lily into foster care. Lily's story eneded in a happy ending, meaning she got to go back to live with her functioning biologial parents. Not a lot of kids get to have that, such as myself. I found the rhymes cute and recommend this story for kids ages 8 and up. </p>
+
+<p><strong> No Matter What: A Foster Care Tale by Josh Shipp ISBN 9781641702539 </strong> </p>
+<p> I adored this heart-felt tale based on some truth from the life of the author. A lot of kids feel that they must get rid of the parents before they get rid of the kids, and I'll admit I was one of them. Luckily, I found my own Christine and Rodney. I would recommend this book for kids ages 8 and up. </p>
+
+<p><strong><h3> For ages 9 to 12</h3></strong> </p>
+
+<p><strong> Foster Child by Heddrick McBride ISBN 9798279304257</strong> </p>
+<p> I greatly enjoyed this story. I loved the sibling dynamic between Taylor and Marcus. The book captured the fact that social workers often don't really care about you as long as you're breathing. I would recommend this for ages 11 and up. </p>
+
+<p><strong> I've Found a Home Edited by Al Desetta ISBN 9781935552192</strong> </p>
+<p> This collection of stories focuses on the kid side of the story and what it was like while they were in foster care. The different stories al tell of the foster homes the writers have been in: good, and bad ones. I likes this one much better than Reshuffled or Growing Up in the Care of Strangers. I recommend these stories for kids ages 11 and up. </p>
+
+<p><strong><h3>For ages 13 to 17</h3></strong></p>
+
+<p><strong> Growing Up in the Care of Strangers by Waln K. Brown and John R. Seita ISBN 9780982451007</strong> </p>
+<p> This book is a collection of 11 former foster kids and their stories. The stories mainly focus on how the writers got on their feet after foster care. This book has elements of the darker side of the foster care: the physical, sexual, and emotional abuse. I would recommend this book for ages 13 and up. </p>
+
+<p><strong> Reshuffled by Tracy Gharbo and Linda Palmer ISBN 978163195</strong> </p>
+<p> I did not like this collection of stories because it was just one long lecture to get you to success. There was no details about what it was like in the foster system, just going from relying on the system to becoming an independant adult. I recommend this for ages 17 and up, because of the content. </p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // Initialize all dropdowns on the page
+  document.querySelectorAll('.dropdown').forEach(function(dropdown){
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    if (!toggle || !menu) return; // nothing to do if markup missing
+
+    // ensure initial state
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+
+    function openMenu(){
+      dropdown.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      menu.setAttribute('aria-hidden','false');
+      // focus first menu item
+      const first = menu.querySelector('[role="menuitem"]');
+      if(first) first.focus();
+    }
+
+    function closeMenu(){
+      dropdown.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-hidden','true');
+    }
+
+    // toggle on click
+    toggle.addEventListener('click', function(e){
+      e.stopPropagation();
+      if (dropdown.classList.contains('open')) closeMenu(); else openMenu();
+    });
+
+    // close when clicking outside
+    document.addEventListener('click', function(e){
+      if (!dropdown.contains(e.target)) closeMenu();
+    });
+
+    // keyboard support on toggle
+    toggle.addEventListener('keydown', function(e){
+      if (['Enter',' ','ArrowDown'].includes(e.key)){
+        e.preventDefault();
+        openMenu();
+      } else if (e.key === 'Escape'){
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    // keyboard navigation inside the menu
+    menu.addEventListener('keydown', function(e){
+      const items = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown'){ e.preventDefault(); items[(idx+1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); items[(idx-1+items.length) % items.length].focus(); }
+      else if (e.key === 'Escape'){ closeMenu(); toggle.focus(); }
+    });
+  }); // end foreach
+});
+</script>
+</body>
+</html>

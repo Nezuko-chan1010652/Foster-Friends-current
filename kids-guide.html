@@ -1,0 +1,285 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Foster Friends</title>
+
+ <!-- Arial font -->
+ <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+ <style>
+    /* Use Arial for all text */
+    :root{
+      --header-pink: #ff66a7;
+      --button-pink: #ffc6e1;
+      --page-cream: #fff9f6;
+      --black: #000000;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--page-cream);font-family:'Arial',cursive;color:var(--black);}
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--header-pink),#ff8fb8);
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .site-title{
+      margin:0;
+      font-size:32px; /* title size */
+      line-height:1;
+      color:var(--black);
+    }
+
+    /* Nav / Dropdown wrapper below header */
+    .nav-wrap{
+      display:flex;
+      justify-content:center;
+      padding:14px 18px 28px;
+    }
+
+    /* Dropdown */
+    .dropdown{ position:relative; display:inline-block; text-align:left; }
+
+    .dropdown-toggle{
+      background:var(--button-pink);
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.5rem; /* H2-sized text for the button */
+      color:var(--black);
+      box-shadow:0 6px 12px rgba(0,0,0,0.06);
+    }
+    .dropdown-toggle:focus{ outline:3px solid rgba(155,231,196,0.25); }
+
+    .dropdown-menu{
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      background:var(--button-pink);
+      border-radius:10px;
+      padding:8px;
+      min-width:240px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.12);
+      transform-origin:top center;
+      transition:opacity 180ms ease, transform 180ms ease;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-6px) scale(0.98);
+      z-index:50;
+    }
+
+    .dropdown.open .dropdown-menu{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0) scale(1);
+    }
+
+    /* Menu links styled at H2 size, Arial */
+    .dropdown-menu a{
+      display:block;
+      text-decoration:none;
+      color:var(--black);
+      padding:10px 12px;
+      font-size:1.5rem; /* H2-sized menu text */
+      border-radius:8px;
+      margin:4px 0;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus{ background:rgba(0,0,0,0.06); outline:none; }
+
+    @media (max-width:520px){
+      .dropdown-toggle, .dropdown-menu a{ font-size:1.25rem; }
+      .dropdown-menu{ min-width:180px; }
+    }
+ </style>
+ </head>
+ <body>
+
+ <header class="site-header" role="banner">
+ <h1 class="site-title">Foster Friends</h1>
+ </header>
+
+ <div class="nav-wrap">
+ <div class="dropdown" id="main-dropdown">
+ <button id="dropdown-toggle" class="dropdown-toggle"
+              aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu">
+        Menu ▾
+ </button>
+
+ <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="dropdown-toggle">
+ <a href="index.html" role="menuitem">Home</a>
+ <a href="area-events.html" role="menuitem">Area Events</a>
+ <a href="kids-guide.html" role="menuitem">Kid's Guide</a>
+ <a href="explain.html" role="menuitem">Awkward Questions</a>
+ <a href="resources.html" role="menuitem">Resources</a>
+ <a href="book-reviews.html" role="menuitem">Book Reviews</a>
+ <a href="affirmations.html" role="menuitem">Affrimations</a>
+ </div>
+ </div>
+ </div>
+
+ <script>
+    (function(){
+      const dropdown = document.getElementById('main-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      const menu = document.getElementById('dropdown-menu');
+
+      function setOpen(isOpen){
+        dropdown.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if(isOpen){
+          const first = menu.querySelector('a');
+          if(first) first.focus();
+        }
+      }
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('open'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if(['ArrowDown','Enter',' '].includes(e.key)){
+          e.preventDefault(); setOpen(true);
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const items = Array.from(menu.querySelectorAll('a'));
+        const idx = items.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){
+          e.preventDefault(); items[(idx + 1) % items.length].focus();
+        } else if(e.key === 'ArrowUp'){
+          e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus();
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+    })();
+ </script>
+
+ </body>
+ </html>
+
+ <main class="content" role="main">
+ <h2>A Kid's Guide</h2>
+ <p>This page defines some of the terms that your caseworker and the court system throw around while they are makinng decisions about you.</p>
+
+ <h3>Defintions for the Big Words Adults Use</h3>
+ 
+<p><strong>Adoption</strong></p>
+<p>The legal step when birth parents give their kid to a different set of parents so the child becomes a part of that family forever.</p>
+
+<p><strong>Agency (Child Welfare Agency)</strong></p>
+<p>A government organization that helps find safe places for foster children to live. They also work with the birth parents of the kid and the court to make sure the kid is in a safe situation.  </p>
+
+<p><strong>Agency placement</strong></p>
+	<p>When a child welfare agency chooses a place for a forest kid to live while their parents get help.</p>
+
+<p><strong>Aging Out</strong></p>
+<p>When a teenager turns into an adult while still in the foster care system. Being in foster care when you turn into an adult means you weren’t adopted while you were in the system.</p>
+
+<p><strong>CASA (Court Appointed Special Advocate)</strong></p>
+	<p>An adult who speaks for the kid in foster care in court, telling the judge what they think is best for the kid. </p>
+
+<p><strong>Caseworker (Social Worker or just “Worker”)</p></strong>
+<p>One adult who checks on you in your home once a month, and tells the judge what they think you need. </p>
+
+<p><strong>Court Hearing (Dependency Hearing)</strong></p>
+<p>A meeting in court where the adults talk to the judge about what they think is best for you and make decisions on where you should live and who you should live with.</p>
+
+<p><strong>Department of Social Services (DSS)</strong></p>
+<p>A government organization that protects kids and helps find what's best for them.</p>
+
+<p><strong>Disruption</strong>.</p>
+<p>When a foster care placement is canceled before the child is adopted. </p>
+
+<p><strong>Dissolution</p></strong>
+<p>When an adoption that was finished is ended. This is quite rare.</p>
+
+<p><strong>Foster Care</strong></p>
+<p>A temporary home for kids to live in when their parents need help with what they’re doing in life.</p>
+
+<p><strong>Foster Parent</strong></p>
+<p>The adult that lives with the foster kid in the foster home until the kid’s parents are ready to try again. They also work with the birth parents to arrange meetings between the kid and the parent.</p>
+
+<p><strong>Group Home / Residential Care</p></strong>
+<p>A building where lots of kids live together instead of each being in a separate foster home.</p>
+
+<p><strong>Guardian ad Litem (GAL)</p></strong>
+<p>A person that speaks up for the kid in court. They talk to the judge on what is best for the kid.</p>
+
+<p><strong>Guardianship</p></strong>
+<p>A plan where a foster parent becomes the foster kid’s legal caregiver, but the birth parents might still have visiting rights.</p>
+
+<p><strong>Home Study</p></strong>
+<p>A look around a potential foster home made by the social workers and the CASA to make sure the home is fit to be lived in.</p>
+
+<p><strong>Independent Living</p></strong>
+<p>Programs that teach kids who have aged out of the foster system how to find a house, manage money, to cook, so they can live on their own.</p>
+
+<p><strong>Kinship Care/Placement</p></strong>
+<p>When a foster kid is placed with other family members or people who know their family personally instead of being placed with strangers. </p>
+
+<p><strong>Non‑agency placement</p></strong>
+<p>A placement made by the birth parents for their kid instead of a child welfare agency doing it.</p>
+
+<p><strong>Permanency</p></strong>
+<p>A family that provides a long-term placement for a foster kid. This can be achieved by reunification, adoption, guardianship, or a kinship placement.</p>
+
+<p><strong>Permanency Plan</p></strong>
+<p>The plan that the adults made in court to get the child living in a safe environment.</p>
+
+<p><strong>Placement</strong></p>
+<p>A place where a child lives, can be permanent or temporary.</p>
+
+<p><strong>PTSD(Post-Traumatic Stress Disorder)</p></strong>
+<p>A mental illness that comes from traumatic events earlier in life. Common symptoms are trouble sleeping, being jumpy, feeling numb, or having bad memories play over and over in your head.</p>
+
+<p><strong>Respite Care(Rest Bit)</p></strong>
+<p>A short stay with a different foster family while the regular foster family takes a break.</p>
+
+<p><strong>Reunification</p></strong>
+<p>When a kid that was in foster care gets reunited with their birth parents.</p>
+
+<p><strong>Sibling Group</p></strong>
+<p>Brothers and sisters who were taken from their birth parents home to be put in a foster care home together.</p>
+
+<p><strong>Special Needs (in Adoption)</p></strong>
+<p>When a kid needs more help than usual to function in life. This help could be therapy, tutoring, seeing special counselors and lots more. </p>
+
+<p><strongTermination of Parental Rights (TPR)</p></strong>
+<p>A decision the adults in court make involving the rights the birth parents have to raise their child. This means that while in court, the judge decided the birth parents could no longer take care of their child and reunification was not possible.</p>
+
+<p><strong>Trauma</p></strong>
+	<p>When something bad happens that is impacted upon someone’s brain. PTSD is often an outcome of this happening.</p>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+ </body>
+ </html>

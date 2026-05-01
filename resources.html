@@ -1,0 +1,210 @@
+ <!doctype html>
+ <html lang="en">
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Foster Friends</title>
+
+ <!-- Arial font -->
+ <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+ <style>
+    /* Use Arial for all text */
+    :root{
+      --header-pink: #ff66a7;
+      --button-pink: #ffc6e1;
+      --page-cream: #fff9f6;
+      --black: #000000;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--page-cream);font-family:'Arial',cursive;color:var(--black);}
+
+    /* Header */
+    .site-header{
+      background: linear-gradient(90deg,var(--header-pink),#ff8fb8);
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .site-title{
+      margin:0;
+      font-size:32px; /* title size */
+      line-height:1;
+      color:var(--black);
+    }
+
+    /* Nav / Dropdown wrapper below header */
+    .nav-wrap{
+      display:flex;
+      justify-content:center;
+      padding:14px 18px 28px;
+    }
+
+    /* Dropdown */
+    .dropdown{ position:relative; }
+
+    .dropdown-toggle{
+      background:var(--button-pink);
+      border:none;
+      padding:10px 16px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:1.5rem; /* H2-sized text for the button */
+      color:var(--black);
+      box-shadow:0 6px 12px rgba(0,0,0,0.06);
+    }
+    .dropdown-toggle:focus{ outline:3px solid rgba(155,231,196,0.25); }
+
+    .dropdown-menu{
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0;
+      background:var(--button-pink);
+      border-radius:10px;
+      padding:8px;
+      min-width:240px;
+      box-shadow:0 10px 24px rgba(0,0,0,0.12);
+      transform-origin:top center;
+      transition:opacity 180ms ease, transform 180ms ease;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-6px) scale(0.98);
+      z-index:9999;
+    }
+
+    .dropdown.open .dropdown-menu{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0) scale(1);
+    }
+
+    /* Menu links styled at H2 size, Arial */
+    .dropdown-menu a{
+      display:block;
+      text-decoration:none;
+      color:var(--black);
+      padding:10px 12px;
+      font-size:1.5rem; /* H2-sized menu text */
+      border-radius:8px;
+      margin:4px 0;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus{ background:rgba(0,0,0,0.06); outline:none; }
+
+    @media (max-width:520px){
+      .dropdown-toggle, .dropdown-menu a{ font-size:1.25rem; }
+      .dropdown-menu{ min-width:180px; }
+    }
+ </style>
+ </head>
+ 
+ <body>
+
+ <header class="site-header" role="banner">
+ <h1 class="site-title">Foster Friends</h1>
+ </header>
+
+ <div class="nav-wrap">
+ <div class="dropdown" id="main-dropdown">
+ <button id="dropdown-toggle" class="dropdown-toggle"
+              aria-haspopup="true" aria-expanded="false" aria-controls="dropdown-menu">
+        Menu ▾
+ </button>
+
+ <div id="dropdown-menu" class="dropdown-menu" role="menu" aria-labelledby="dropdown-toggle">
+ <a href="index.html" role="menuitem">Home</a>
+ <a href="area-events.html" role="menuitem">Area Events</a>
+ <a href="kids-guide.html" role="menuitem">Kid's Guide</a>
+ <a href="explain.html" role="menuitem">Awkward Questions</a>
+ <a href="resources.html" role="menuitem">Resources</a>
+ <a href="book-reviews.html" role="menuitem">Book Reviews</a>
+ <a href="affirmations.html" role="menuitem">Affrimations</a>
+ </div>
+ </div>
+ 
+
+ <script>
+    (function(){
+      const dropdown = document.getElementById('main-dropdown');
+      const toggle = document.getElementById('dropdown-toggle');
+      const menu = document.getElementById('dropdown-menu');
+
+      function setOpen(isOpen){
+        dropdown.classList.toggle('open', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if(isOpen){
+          const first = menu.querySelector('a');
+          if(first) first.focus();
+        }
+      }
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('open'));
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      toggle.addEventListener('keydown', (e) => {
+        if(['ArrowDown','Enter',' '].includes(e.key)){
+          e.preventDefault(); setOpen(true);
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const items = Array.from(menu.querySelectorAll('a'));
+        const idx = items.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){
+          e.preventDefault(); items[(idx + 1) % items.length].focus();
+        } else if(e.key === 'ArrowUp'){
+          e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus();
+        } else if(e.key === 'Escape'){
+          setOpen(false); toggle.focus();
+        }
+      });
+    })();
+ </script>
+
+ </body>
+ </html>
+
+ <main class="content" role="main">
+ <h2>Resources for Foster Kids</h2>
+ <p>These are some lists of websites I've found to give you free stuff while your in foster care.</p>
+ 
+ <p><strong>College Programs and Scholarships</strong></p>
+ <p><li>Fostering Champions</li></p>
+ <p><li>Don't Go Alone- an organization that helps kids aging out of the foster care by mentoring educating then, and advocating for them.</li></p>
+ <p><li>The Community Foundation for Northern VA: The Our Children Found- created to help new foster parents with financial assistance, belongings for their new foster kids and helping kids aging out of the foster care system.  </li></p>
+ <p><li> Fostering Champions: An organization that helps teens who are aging out of the foster system by helping them find a house, develop career skills and go to college or trade school. </p></li> 
+
+ <p><strong>Free and Discounted</strong></p>
+ <p><li>Foster Closet Virginia: Provides new or used clothing to foster parents when they get a new kid. </li></p>
+ <p><li>Personal Connections: Brings meals to new foster families, also provides babysitting, and runs errands for the parents.  </li></p>
+ <p><li>Team Celebrate: Packs "birthday boxes" filled with party favors for kids in the foster system. </li></p>
+ <p><li>Froggy's Closet: A nonprofit that gives toiletries, clothing, car seats, vochers for haircuts and diapers to kids in the foster system. </li></p>
+ <p><li>Virginia Discovery Museum: A nonprofit museum that gives free admission to foster families and their children. </li></p>
+
+
+<p><strong>Programs</p></strong>
+ <p><li> Befriend-A-Child: A program that allows kids in foster care to meet adults that will mentor them to help build confidence.</p></li>
+ <p>Share Your Talents: A program where adults teach foster kids about their talents such as photography and videography. </li></p>
+<p><li>Big Brothers Big Sisters: A program where volunteering adults mentor kids in foster care</p></li>
+<p>Comfort Zone: A camp that helps kids through the loss of the person close to them</p></li>
+<p><li>Isaiah 117 House: An organization that gives kids waiting for placment with a new foster family a place to stay for the night.</p></li>
+
+
+
+
+
+
+
+
+</main>
+ </body>
+ </html>
